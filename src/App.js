@@ -1,4 +1,4 @@
-import Test from './components/tets'
+import { Test } from './components/Test'
 function App() {
   return (
     <>
