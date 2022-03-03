@@ -1,57 +1,52 @@
-import React, { Component, PureComponent } from 'react'
-export class Test extends Component {
-  constructor(props) {
-    super(props)
-    this.state = {
-      name: 'zjd',
-      message: 'hellow',
-      title: {
-        job: 'coder',
-      },
-    }
-  }
-  changeName() {
-    this.setState({
-      name: 'qq',
-    })
-  }
-  changeMessage() {
-    this.setState({
-      message: '你好',
-    })
-  }
-  changeTitle() {
-    this.state.title.job = 'bob'
-    this.setState({})
-  }
+import React, { PureComponent } from 'react'
+import { EventEmitter } from 'events'
+// 1.创建事件总线
+const EventBus = new EventEmitter()
+
+export class Test extends PureComponent {
   render() {
-    console.log('Test 的render函数被调用')
     return (
       <>
-        <div>{this.state.name}</div>
-        <div>{this.state.title.job}</div>
-        <button onClick={() => this.changeName()}>改变名字</button>
-        <button onClick={() => this.changeMessage()}>改变消息</button>
-        <button onClick={() => this.changeTitle()}>改变title</button>
+        <div>Test</div>
         <hr />
-        <SonSon message={this.state.message} title={this.state.title}></SonSon>
+        <TestA></TestA>
+        <hr />
+        <TestB></TestB>
       </>
     )
   }
 }
-
-// PureComponent
-// 自动实现了shouldComponentUpdate进行校验
-// 浅层比较props和state
-class SonSon extends PureComponent {
+export class TestA extends PureComponent {
+  emeitEventA() {
+    EventBus.emit('hello', 'hello react', 111)
+  }
   render() {
-    console.log('SonSon 的render函数被调用')
     return (
       <>
-        <span>{this.props.message}</span>
-        <div>{this.props.title.job}</div>
-        <div>SonSon</div>
+        <button onClick={() => this.emeitEventA()}>TestA</button>
+        <TestAson></TestAson>
       </>
     )
+  }
+}
+export class TestB extends PureComponent {
+  // 监听事件
+  componentDidMount() {
+    EventBus.addListener('hello', this.helloEvent)
+  }
+  helloEvent = (msg, num) => {
+    console.log(msg, num)
+  }
+  // 取消监听事件
+  componentWillUnmount() {
+    EventBus.removeListener('hello', this.helloEvent)
+  }
+  render() {
+    return <div>TestB</div>
+  }
+}
+export class TestAson extends PureComponent {
+  render() {
+    return <div>TestAson</div>
   }
 }
