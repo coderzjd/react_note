@@ -23,7 +23,7 @@ export default class About extends PureComponent {
     return (
       <>
         <h1>about中当前计数{this.state.counter}</h1>
-        <button onClick={() => this.aboutCount()}>home + 1</button>
+        <button onClick={() => this.aboutCount()}>About + 1</button>
       </>
     )
   }

@@ -1,33 +1,21 @@
 import React, { PureComponent } from 'react'
-import store from '../store'
 import { increAction } from '../store/actionCreators'
-
-export default class Home extends PureComponent {
-  constructor(props) {
-    super(props)
-    this.state = {
-      counter: store.getState().counter,
-    }
-  }
-  componentDidMount() {
-    this.unSubscribe = store.subscribe(() => {
-      this.setState({
-        counter: store.getState().counter,
-      })
-    })
-  }
-  componentWillUnmount() {
-    this.unSubscribe()
-  }
-  render() {
-    return (
-      <>
-        <h1>home中当前计数{this.state.counter}</h1>
-        <button onClick={() => this.aboutCount()}>about + 1</button>
-      </>
-    )
-  }
-  aboutCount() {
-    store.dispatch(increAction())
+import { connect, connectMX } from '../utils'
+function Home(props) {
+  return (
+    <>
+      <h1>home中当前计数{props.counter}</h1>
+      <button onClick={() => props.incrementClick()}>Home + 1</button>
+    </>
+  )
+}
+const mapStateToProps = state => ({ counter: state.counter })
+const mapDispachToprops = dispatch => {
+  return {
+    incrementClick: function () {
+      dispatch(increAction())
+    },
   }
 }
+export default connect(mapStateToProps, mapDispachToprops)(Home)
+// export default connectMX(mapStateToProps, mapDispachToprops)(Home)
