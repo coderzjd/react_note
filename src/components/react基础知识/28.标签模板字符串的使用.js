@@ -5,3 +5,7 @@ function foo(...params) {
   console.log(params)
 }
 foo`my age is ${age} height is ${height}`
+
+const aaa = { name: 'zjd', age: 18 }
+console.log({ ...aaa, age: 20 })
+

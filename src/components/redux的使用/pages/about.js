@@ -1,0 +1,33 @@
+import React, { PureComponent } from 'react'
+import store from '../store'
+import { increAction } from '../store/actionCreators'
+
+export default class About extends PureComponent {
+  constructor(props) {
+    super(props)
+    this.state = {
+      counter: store.getState().counter,
+    }
+  }
+  componentDidMount() {
+    this.unSubscribe = store.subscribe(() => {
+      this.setState({
+        counter: store.getState().counter,
+      })
+    })
+  }
+  componentWillUnmount() {
+    this.unSubscribe()
+  }
+  render() {
+    return (
+      <>
+        <h1>about中当前计数{this.state.counter}</h1>
+        <button onClick={() => this.aboutCount()}>home + 1</button>
+      </>
+    )
+  }
+  aboutCount() {
+    store.dispatch(increAction())
+  }
+}

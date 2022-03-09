@@ -1,4 +1,4 @@
-import Test from './components/react中的过渡动画/Test'
+import Test from './components/redux的使用/Test'
 function App() {
   return (
     <>
