@@ -1,4 +1,4 @@
-import Test from './components/redux的使用/Test'
+import Test from './components/redux中reducer的拆分/Test'
 function App() {
   return (
     <>

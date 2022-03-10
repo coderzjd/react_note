@@ -7,10 +7,13 @@ function Home(props) {
     <>
       <h1>home3中当前计数{props.counter}</h1>
       <button onClick={() => props.incrementClick()}>Home3 + 1</button>
+      {props.dataList.map(item => {
+        return <div key={item}>{item}</div>
+      })}
     </>
   )
 }
-const mapStateToProps = state => ({ counter: state.counter })
+const mapStateToProps = state => ({ counter: state.counter, dataList: state.dataList })
 const mapDispachToprops = dispatch => {
   return {
     incrementClick: function () {

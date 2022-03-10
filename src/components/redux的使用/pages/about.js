@@ -7,12 +7,14 @@ export default class About extends PureComponent {
     super(props)
     this.state = {
       counter: store.getState().counter,
+      dataList: store.getState().dataList,
     }
   }
   componentDidMount() {
     this.unSubscribe = store.subscribe(() => {
       this.setState({
         counter: store.getState().counter,
+        dataList: store.getState().dataList,
       })
     })
   }
@@ -24,6 +26,9 @@ export default class About extends PureComponent {
       <>
         <h1>about中当前计数{this.state.counter}</h1>
         <button onClick={() => this.aboutCount()}>About + 1</button>
+        {this.state.dataList.map(item => {
+          return <div key={item}>{item}</div>
+        })}
       </>
     )
   }

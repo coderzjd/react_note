@@ -1,4 +1,8 @@
-import { createStore } from 'redux'
+import { createStore, applyMiddleware } from 'redux'
 import reducer from './reducer'
-const store = createStore(reducer)
+import thunkMiddleware from 'redux-thunk'
+
+const storeEnhancer = applyMiddleware(thunkMiddleware)
+
+const store = createStore(reducer, storeEnhancer)
 export default store
