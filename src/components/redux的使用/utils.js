@@ -1,4 +1,4 @@
-import Reac, { PureComponent, Component } from 'react'
+import React, { PureComponent, Component } from 'react'
 import store from './store'
 export function connect(mapStateToProps, mapDispachToprops) {
   return function enhanceHOC(Cpm) {
