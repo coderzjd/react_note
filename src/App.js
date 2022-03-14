@@ -1,11 +1,13 @@
-import Test from './components/react-router-config的使用/Test'
+import Test from './components/react-hooks的使用/Test'
 import { BrowserRouter, HashRouter } from 'react-router-dom'
+import { useState } from 'react'
 function App() {
+  const [refresf, setrefresf] = useState(true)
   return (
     <>
-      <BrowserRouter>
-        <Test></Test>
-      </BrowserRouter>
+      <button onClick={() => setrefresf(!refresf)}>点击{refresf ? '卸载' : '安装'}Test组件</button>
+      <hr />
+      <BrowserRouter>{refresf && <Test></Test>}</BrowserRouter>
     </>
   )
 }
