@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react'
 export default function TestuseState() {
   const [counter, setCounter] = useState(0)
   const [age, setAge] = useState(0)
-  // 1.第一个参数相当于DidMount
+  // 1.第一个参数相当于DidMount(dom更新完成之后回调)
   // 2.第一个参数的返回值相当于unmounted
   // 3.第三个参数是性能优化的依赖
   // 1.不写的时候相当于，每次渲染都会执行
