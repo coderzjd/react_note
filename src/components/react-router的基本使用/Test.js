@@ -23,7 +23,9 @@ class Test extends PureComponent {
         <NavLink exact to='/' activeClassName='link-active'>
           首页
         </NavLink>
-        <NavLink exact to='/about'>关于</NavLink>
+        <NavLink exact to='/about'>
+          关于
+        </NavLink>
         <NavLink to='/profile'>我的</NavLink>
         <NavLink to='/about/other'>其他</NavLink>
         {/* 动态路由参数传递 */}
