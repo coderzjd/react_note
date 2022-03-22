@@ -1,4 +1,4 @@
-import React, { PureComponent, Component } from 'react'
+import React, { PureComponent, Component, Fragment } from 'react'
 import { BrowserRouter, HashRouter, Link, Route, Switch, NavLink, withRouter } from 'react-router-dom'
 import About from './pages/about'
 import Home from './pages/home'
