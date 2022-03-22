@@ -1,18 +1,32 @@
-import  React, { Component, Suspense } from "react"
+import React, { Component } from 'react'
 
+export default function asyncComponent(importComponent, delay = 0) {
+  class AsyncComponent extends Component {
+    constructor(props) {
+      super(props)
 
-const Test1 = React.lazy(()=>import("./Test1"))
-const Test2 = React.lazy(()=>import("./Test1"))
+      this.state = {
+        component: null,
+      }
+    }
 
-function MyComponent(){
-  return(
-    <div>
-      <Suspense fallback={<div>loading...</div>}> 
-        <section>   // suspense可以包含多个需要懒加载的文件
-            <Test1/> 
-            <Test2/>
-        </section>
-      </Suspense>
-    </div>
-  )
-} 
+    async UNSAFE_componentWillMount() {
+      const { default: component } = await importComponent()
+      setTimeout(() => {
+        this.setState({
+          component
+        })
+      }, delay)
+    }
+
+    render() {
+      const C = this.state.component
+
+      return C
+        ? <C {...this.props} />
+        : <div style={{ width: '100%', paddingTop: '20px', textAlign: 'center' }}></div>
+    }
+  }
+
+  return AsyncComponent
+}
