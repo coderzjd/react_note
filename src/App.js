@@ -1,4 +1,6 @@
-import Test from './components/redux中reducer的hooks终极写法/Test'
+// import Test from './components/redux中reducer的hooks终极写法/Test'
+import Test from './components/react-router的路由懒加载/Test'
+
 import { BrowserRouter, HashRouter } from 'react-router-dom'
 import { useState } from 'react'
 function App() {
