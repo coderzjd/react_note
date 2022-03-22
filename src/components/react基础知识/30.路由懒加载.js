@@ -11,6 +11,7 @@ export default function asyncComponent(importComponent, delay = 0) {
     }
 
     async UNSAFE_componentWillMount() {
+      // 利用webpack的分包机制实现
       const { default: component } = await importComponent()
       setTimeout(() => {
         this.setState({
