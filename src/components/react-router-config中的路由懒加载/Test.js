@@ -13,7 +13,6 @@ class Test extends PureComponent {
           首页
         </NavLink>
         <NavLink to='/about'>关于</NavLink>
-        <NavLink to='/profile'>我的</NavLink>
         {renderRoutes(routes)}
       </>
     )

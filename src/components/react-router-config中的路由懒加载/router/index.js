@@ -1,5 +1,5 @@
-// import asyncComponent from '../asyncComponent-zjd'
-import asyncComponent from '../asyncComponent'
+import asyncComponent from '../asyncComponent-zjd'
+// import asyncComponent from '../asyncComponent'
 
 // Home组件第一个展示，为了加载速度，不用懒加载
 import Home from '../pages/home'
